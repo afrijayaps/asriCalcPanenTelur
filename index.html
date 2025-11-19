@@ -1,0 +1,607 @@
+<div style="background-color:#ffffff; border-bottom: 2px solid orange; padding:10px 0; font-family:sans-serif;"></div>
+
+<table style="margin:20px 0; font-family:sans-serif; border-collapse:collapse; border:1px solid #dee2e6;">
+  <tr>
+    <td style="padding:8px; border:1px solid #dee2e6;">
+      <button onclick="resetTable()" style="background-color:#dc3545; color:white; border:none; padding:8px 16px; border-radius:6px; font-size:14px;">🔁 Reset</button>
+    </td>
+  </tr>
+</table>
+
+<div style="overflow-x:auto;">
+<table id="panenTable" style="border-collapse: collapse; width: 100%; background-color: #f8f9fa; font-family: sans-serif;">
+  <thead style="background-color: #343a40; color: white; text-align: center;">
+    <tr>
+      <th style="border: 1px solid #dee2e6; padding: 6px; text-align: center;">Jenis</th>
+      <th style="border: 1px solid #dee2e6; padding: 6px; width:40px; text-align: center;">Kg</th>
+      <th style="border: 1px solid #dee2e6; padding: 6px; width:40px; text-align: center;">Butir</th>
+      <th style="border: 1px solid #dee2e6; padding: 6px; text-align: center;">Rata /butir (gr)</th>
+    </tr>
+  </thead>
+  <tbody id="panenBody">
+    <tr style="background-color: #ffffff;">
+      <td>
+        <select onchange="updateTable(); updateSelectColor(this)" class="jenisSelect" style="padding: 4px; font-size: 15px; border-radius: 6px; width: 100px;">
+          <option value="Utuh" style="color:green">Utuh</option>
+          <option value="Krem" style="color:orange">Krem</option>
+          <option value="Bentes" style="color:red">Bentes</option>
+        </select>
+      </td>
+      <td>
+        <input type="number" step="0.01" oninput="updateTable()" style="width:60px; padding:4px; font-size:14px; border-radius:6px; border:1px solid #ced4da; background-color:#f8f9fa;">
+      </td>
+      <td>
+        <input type="number" oninput="updateTable()" style="width:60px; padding:4px; font-size:14px; border-radius:6px; border:1px solid #ced4da; background-color:#f8f9fa;">
+      </td>
+      <td class="rata" align="center">0</td>
+    </tr>
+  </tbody>
+  <tfoot style="background-color: #e9ecef;">
+    <tr>
+      <td>
+        <button onclick="addRow()" style="background-color:#007bff; color:white; border:none; padding:6px 10px; border-radius:4px;">➕ Tambah</button>
+      </td>
+      <td id="totalKg" align="center">0</td>
+      <td id="totalButir" align="center">0</td>
+      <td id="avgRata" align="center">0</td>
+    </tr>
+  </tfoot>
+</table>
+</div>
+
+<div style="margin-top:20px; font-family:sans-serif;">
+  <table style="width:100%; max-width:500px; border-collapse: collapse;">
+    <thead style="background-color: #343a40; color: white;">
+      <tr>
+        <th style="text-align:left; padding: 8px; border: 1px solid #dee2e6; width: 40%;">Variabel</th>
+        <th style="text-align:left; padding: 8px; border: 1px solid #dee2e6;">Input</th>
+      </tr>
+    </thead>
+    <tbody>	
+      <tr>
+        <td style="padding:8px; border:1px solid #dee2e6; font-weight:bold; background:#f8f9fa;">Farm:</td>
+        <td style="padding:8px; border:1px solid #dee2e6;">
+          <input type="text" id="farmInput" placeholder="Nama Farm" oninput="updateTable()" style="width:100%; padding:8px; font-size:16px; border-radius:6px; border:1px solid #ced4da; background-color:#ffffff;">
+        </td>
+      </tr>
+      <tr>
+        <td style="padding:8px; border:1px solid #dee2e6; font-weight:bold; background:#f8f9fa;">No Flok:</td>
+        <td style="padding:8px; border:1px solid #dee2e6;">
+          <input type="text" id="flokInput" placeholder="Cth: Z" oninput="updateTable()" style="width:100%; padding:8px; font-size:16px; border-radius:6px; border:1px solid #ced4da; background-color:#ffffff; text-transform:uppercase;">
+        </td>
+      </tr>
+      <tr>
+        <td style="padding:8px; border:1px solid #dee2e6;">Sisa Ekor:</td>
+        <td style="padding:8px; border:1px solid #dee2e6;">
+          <input type="number" id="sisaAyamInput" value="" oninput="updateTable()" style="width:100%; padding:8px; font-size:16px; border-radius:6px; border:1px solid #ced4da; background-color:#f8f9fa;">
+        </td>
+      </tr>
+      <tr>
+        <td style="padding:8px; border:1px solid #dee2e6;">Afkir:</td>
+        <td style="padding:8px; border:1px solid #dee2e6;">
+          <input type="number" id="afkirInput" oninput="updateTable()" style="width:100%; padding:8px; font-size:16px; border-radius:6px; border:1px solid #ced4da; background-color:#f8f9fa;">
+        </td>
+      </tr>
+      <tr>
+        <td style="padding:8px; border:1px solid #dee2e6;">Mati:</td>
+        <td style="padding:8px; border:1px solid #dee2e6;">
+          <input type="number" id="matiInput" oninput="updateTable()" style="width:100%; padding:8px; font-size:16px; border-radius:6px; border:1px solid #ced4da; background-color:#f8f9fa;">
+        </td>
+      </tr>
+      <tr>
+        <td style="padding:8px; border:1px solid #dee2e6;">Pakan (Kg):</td>
+        <td style="padding:8px; border:1px solid #dee2e6;">
+          <input type="number" id="pakan1Input" style="width:70px; padding:8px; font-size:16px; border-radius:6px; border:1px solid #ced4da; background-color:#f8f9fa;" oninput="updateTable()"> + 
+          <input type="number" id="pakan2Input" style="width:70px; padding:8px; font-size:16px; border-radius:6px; border:1px solid #ced4da; background-color:#f8f9fa;" oninput="updateTable()">
+        </td>
+      </tr>
+      <tr>
+        <td style="padding:8px; border:1px solid #dee2e6;">Perlakuan:</td>
+        <td style="padding:8px; border:1px solid #dee2e6;">
+          <div style="display: flex; gap: 4px; flex-wrap: wrap; align-items: center;">
+            <select id="opsiPerlakuan" onchange="updateTable()" style="flex: 0 0 auto; padding: 8px; font-size: 16px; border-radius: 6px; width: 120px;">
+              <option value="">--</option>
+              <option value="vitamin">vitamin</option>
+              <option value="vaksin">vaksin</option>
+              <option value="antibiotik">antibiotik</option>
+              <option value="kompres">kompres</option>
+            </select>
+            <input type="text" id="perlakuanInput" oninput="updateTable()" style="flex:1; min-width:100px; padding:8px; font-size:16px; border-radius:6px; border:1px solid #ced4da; background-color:#f8f9fa;">
+          </div>
+        </td>
+      </tr>
+    </tbody>
+  </table> 
+</div>
+
+<!-- BLOK NAMA & HP -->
+<div id="blokNamaHp" style="margin-top:20px; font-family:sans-serif;">
+  <table style="width:100%; max-width:500px; border-collapse: collapse;">
+    <tbody>
+      <tr>
+        <td style="padding:8px; border:1px solid #dee2e6; font-weight:bold; background:#f8f9fa;">Nama:</td>
+        <td style="padding:8px; border:1px solid #dee2e6;">
+          <input type="text" id="namaInput" placeholder="Cth: Malarangeng" oninput="updateTable()" style="width:100%; padding:8px; font-size:16px; border-radius:6px; border:1px solid #ced4da; background-color:#ffffff;">
+        </td>
+      </tr>
+      <tr>
+        <td style="padding:8px; border:1px solid #dee2e6; font-weight:bold; background:#f8f9fa;">Nomor HP:</td>
+        <td style="padding:8px; border:1px solid #dee2e6;">
+          <input type="number" id="hpInput" placeholder="Cth: 08xxxxxxxxxx" oninput="updateTable()" style="width:100%; padding:8px; font-size:16px; border-radius:6px; border:1px solid #ced4da; background-color:#ffffff;">
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- Toast Notification -->
+<div id="toast" style="
+  position: fixed;
+  bottom: 30px;
+  left: 50%;
+  transform: translateX(-50%);
+  background-color: #002fff;
+  color: white;
+  padding: 10px 20px;
+  border-radius: 6px;
+  box-shadow: 0 0 10px rgba(0,0,0,0.3);
+  font-family: sans-serif;
+  font-size: 14px;
+  display: none;
+  opacity: 0;
+  z-index: 9999;
+">
+  ✅ Disalin ke clipboard
+</div>
+
+<!-- Summary Box -->
+<pre id="summaryBox" style="background:#f1f3f5; padding:12px; border-radius:6px; margin-top:20px; font-family:monospace; font-size:14px; white-space: pre-wrap; border: 1px solid #ced4da;"><span id="summaryText" style="display:none;"></span></pre>
+
+<div style="display:flex; gap:10px; margin-top:10px;">
+  <button onclick="copySummary()" style="background-color:#28a745; color:white; border:none; padding:14px 28px; font-size:18px; border-radius:8px; font-family:sans-serif;">📋 Copy</button>
+  <button onclick="sendToWhatsApp()" style="background-color:#25d366; color:white; border:none; padding:14px 28px; font-size:18px; border-radius:8px; font-family:sans-serif;">📲 WhatsApp</button>
+</div>
+
+<script>
+// COOKIE helper functions
+function setCookie(name, value, days) {
+  let expires = "";
+  if (days) {
+    let date = new Date();
+    date.setTime(date.getTime() + (days*24*60*60*1000));
+    expires = "; expires=" + date.toUTCString();
+  }
+  document.cookie = name + "=" + encodeURIComponent(value) + expires + "; path=/";
+}
+function getCookie(name) {
+  let nameEQ = name + "=";
+  let ca = document.cookie.split(';');
+  for(let i=0; i<ca.length; i++) {
+    let c = ca[i];
+    while (c.charAt(0)==' ') c = c.substring(1,c.length);
+    if (c.indexOf(nameEQ) == 0) return decodeURIComponent(c.substring(nameEQ.length,c.length));
+  }
+  return "";
+}
+
+// Geo Location
+let currentLocationMap = "";
+if ("geolocation" in navigator) {
+  navigator.geolocation.getCurrentPosition(function (position) {
+    const lat = position.coords.latitude;
+    const lon = position.coords.longitude;
+    currentLocationMap = `https://maps.google.com/?q=${lat},${lon}`;
+    console.log("Lokasi ditemukan:", currentLocationMap);
+  }, function (error) {
+    console.warn("Gagal mendapatkan lokasi:", error.message);
+  });
+} else {
+  console.warn("Geolocation tidak didukung browser ini.");
+}
+
+// Validasi Setting
+const SETTING_HD_MAX = 100;
+const SETTING_PAKAN_PER_EKOR_MAX = 135;
+const SETTING_BENTES_MIN = 0;
+const SETTING_BENTES_MAX = 100;
+const SETTING_RATA_MIN = 30;
+const SETTING_RATA_MAX = 74;
+
+function validasiPanen() {
+  let rows = document.querySelectorAll('#panenBody tr');
+  let totalButir = 0, bentes = 0;
+  let rataTiapJenis = [];
+  rows.forEach(row => {
+    let jenis = row.querySelector('select').value;
+    let butir = parseInt(row.cells[2].querySelector('input').value) || 0;
+    let kg = parseFloat(row.cells[1].querySelector('input').value) || 0;
+    let rata = butir > 0 ? (kg / butir * 1000) : 0;
+    totalButir += butir;
+    if (jenis == 'Bentes') bentes += butir;
+    if (butir > 0 && kg > 0) rataTiapJenis.push({jenis, rata});
+  });
+  let persenBentes = totalButir > 0 ? (bentes / totalButir) * 100 : 0;
+  if (persenBentes > SETTING_BENTES_MAX) {
+    alert(`Jumlah Bentes terlalu banyak! dari total. Silakan cek input.`);
+    return false;
+  }
+  let rataInvalid = rataTiapJenis.find(v => v.rata < SETTING_RATA_MIN || v.rata > SETTING_RATA_MAX);
+  if (rataInvalid) {
+    alert(`Cek total butir dan berat saat menimbang! Silakan cek input.`);
+    return false;
+  }
+  let sisaAyam = parseInt(document.getElementById('sisaAyamInput').value) || 0;
+  let pakan1 = parseFloat(document.getElementById('pakan1Input').value) || 0;
+  let pakan2 = parseFloat(document.getElementById('pakan2Input').value) || 0;
+  let totalPakan = pakan1 + pakan2;
+  let hdPersen = sisaAyam > 0 ? (totalButir / sisaAyam * 100) : 0;
+  let pakanPerEkor = sisaAyam > 0 ? Math.round(totalPakan * 1000 / sisaAyam) : 0;
+  if (hdPersen > SETTING_HD_MAX) {
+    alert(`Cek jumlah ekor apa sudah benar. Silakan cek input!`);
+    return false;
+  }
+  if (pakanPerEkor > SETTING_PAKAN_PER_EKOR_MAX) {
+    alert(`Pakan /ekor terlalu tinggi (${pakanPerEkor}gr/ekor). Silakan cek input!`);
+    return false;
+  }
+  return true;
+}
+
+// Hitung IP Score
+function calculateIpScore(pakan1, pakan2, totalKg, sisaAyam, totalButir, totalTelur, totalButirUtuh) {
+  const totalPakan = pakan1 + pakan2;
+  const fcr = totalKg > 0 ? totalPakan / totalKg : 0;
+  const rawHd = sisaAyam > 0 ? (totalButir / sisaAyam * 100) : 0;
+  const rawBeratGr = totalButirUtuh > 0 ? (totalTelur * 1000 / totalButirUtuh) : 0;
+  const rawPakanPerEkor = sisaAyam > 0 ? totalPakan * 1000 / sisaAyam : 0;
+
+  if (fcr > 0 && rawPakanPerEkor > 0) {
+    const numerator = rawHd * rawBeratGr * 1000;
+    const denominator = fcr * rawPakanPerEkor * 10;
+    if (denominator > 0) {
+      const ipScore = numerator / denominator;
+      return Math.round(ipScore);
+    }
+  }
+  return 0;
+}
+
+function formatNilai(nilai, digit = 3) {
+  if (nilai === 0 || isNaN(nilai)) {
+    return '-';
+  }
+  if (digit === 0) {
+    return Math.round(nilai).toString();
+  }
+  return nilai.toFixed(digit).replace('.', ',');
+}
+
+function updateSelectColor(select) {
+  const warna = {
+    "Utuh": "#d4edda",
+    "Krem": "#fff3cd",
+    "Bentes": "#f8d7da"
+  };
+  select.style.backgroundColor = warna[select.value] || "white";
+}
+
+function ipScoreEmoji(ip) {
+  if (ip >= 2400) return '🏅✨ Superior';
+  if (ip >= 2300) return '😄👍 Baik';
+  if (ip >= 2100) return '😐 Sedang';
+  if (ip > 0)    return '😞⚠️ Buruk';
+  return '-';
+}
+
+function updateTable() {
+  let rows = document.querySelectorAll('#panenBody tr');
+  let totalKg = 0, totalButir = 0;
+  let jenisMap = {"Utuh": 0, "Krem": 0, "Bentes": 0};
+  let jenisButirMap = {"Utuh": 0, "Krem": 0, "Bentes": 0};
+  let detailList = [];
+
+  rows.forEach(row => {
+    let select = row.querySelector('select');
+    let jenis = select.value;
+    updateSelectColor(select);
+    let kg = parseFloat(row.cells[1].querySelector('input').value) || 0;
+    let butir = parseInt(row.cells[2].querySelector('input').value) || 0;
+    let rata = butir > 0 ? (kg / butir * 1000) : 0;
+    row.cells[3].textContent = butir > 0 ? rata.toFixed(1).replace('.', ',') : '-';
+
+    jenisMap[jenis] += kg;
+    jenisButirMap[jenis] += butir;
+    if (butir > 0 && kg > 0) {
+      detailList.push({jenis, kg, butir, rata});
+    }
+
+    totalKg += kg;
+    totalButir += butir;
+  });
+
+  document.getElementById('totalKg').textContent = formatNilai(totalKg, 1);
+  document.getElementById('totalButir').textContent = totalButir || '-';
+  document.getElementById('avgRata').textContent = totalButir > 0 ? formatNilai(totalKg / totalButir * 1000, 1) : '-';
+
+  let flok = document.getElementById('flokInput').value.toUpperCase();
+  let farm = document.getElementById('farmInput').value.trim() || '-';
+  let sisaAyam = parseInt(document.getElementById('sisaAyamInput').value) || 0;
+  let afkir = document.getElementById('afkirInput').value || '-';
+  let mati = document.getElementById('matiInput').value || '-';
+  let pakan1 = parseFloat(document.getElementById('pakan1Input').value) || 0;
+  let pakan2 = parseFloat(document.getElementById('pakan2Input').value) || 0;
+  let perlakuan = document.getElementById('perlakuanInput').value || '';
+  let opsiPerlakuan = document.getElementById('opsiPerlakuan').value;
+  let perlakuanKode = {'vitamin': 'vitamin', 'vaksin': 'vks', 'antibiotik': 'antb', 'kompres': 'komp'};
+  let perlakuanGabungan = (opsiPerlakuan ? perlakuanKode[opsiPerlakuan] + ' ' : '') + perlakuan;
+
+  let totalTelur = jenisMap["Utuh"] + jenisMap["Krem"];
+  let totalButirUtuh = jenisButirMap["Utuh"] + jenisButirMap["Krem"];
+  let hd = sisaAyam > 0 ? formatNilai((totalButir / sisaAyam * 100), 1) : '-';
+  let beratGr = totalButirUtuh > 0 ? formatNilai((totalTelur * 1000 / totalButirUtuh), 1) : '-';
+  let pakanPerEkor = sisaAyam > 0 ? Math.round((pakan1 + pakan2) * 1000 / sisaAyam) : '-';
+
+  let kremPersen = totalButirUtuh > 0 ? formatNilai((jenisButirMap["Krem"] / totalButirUtuh * 100), 1) : '-';
+  let bentesPersen = totalButirUtuh > 0 ? formatNilai((jenisButirMap["Bentes"] / totalButirUtuh * 100), 1) : '-';
+
+  const jenisUrutan = {"Utuh": 1, "Krem": 2, "Bentes": 3};
+  detailList.sort((a, b) => jenisUrutan[a.jenis] - jenisUrutan[b.jenis]);
+
+  let tanggal = new Date().toLocaleDateString('id-ID');
+  let summary = `Farm : ${farm} (${tanggal}) \nNo Flok : ${flok || '-'}\n`;
+summary += `Sisa Ekor : ${sisaAyam || '-'}\n--------------\n`;
+  summary += `Afkir : ${afkir}\nMati : ${mati}\n`;
+  summary += `T.Utuh : ${jenisButirMap["Utuh"] || '-'}\n`;
+  summary += `T.Utuh Krem : ${jenisButirMap["Krem"] || '-'}\n`;
+  summary += `T.Pecah : ${jenisButirMap["Bentes"] || '-'}\n`;
+  summary += `KG T.Utuh : ${formatNilai(jenisMap["Utuh"])}\n`;
+  summary += `KG T.Krem : ${formatNilai(jenisMap["Krem"])}\n`;
+  summary += `KG T.Utuh+Krem : ${formatNilai(totalTelur)}\n`;
+  summary += `KG T.Bentes : ${formatNilai(jenisMap["Bentes"])}\n`;
+  summary += `KG Pakan : ${pakan1} + ${pakan2} = ${pakan1 + pakan2}\nPerlakuan : ${perlakuanGabungan || '-'}\n------------\n`;
+  summary += `HD % : ${hd}\nKrem % : ${kremPersen}\nBentes % : ${bentesPersen}\nPakan Gr/ekor : ${pakanPerEkor}\nBerat Gr/butir : ${beratGr}\n--------------\n`;
+
+  detailList.forEach(item => {
+    summary += `${item.jenis.toLowerCase()} - ${item.kg}kg/${item.butir} - ${item.rata.toFixed(1).replace('.', ',')}gr\n`;
+  });
+
+  const ipScore = calculateIpScore(pakan1, pakan2, totalKg, sisaAyam, totalButir, totalTelur, totalButirUtuh);
+  summary += `--------------\n*IP SCORE: ${formatNilai(ipScore, 0)}* ${ipScoreEmoji(ipScore)}\n--------------\nasrijaya.com/eggscalc\n`;
+
+  const summaryBox = document.getElementById('summaryBox');
+  const summaryText = document.getElementById('summaryText');
+  if (sisaAyam > 0) {
+    summaryText.textContent = summary;
+    summaryText.style.display = 'inline';
+    summaryBox.style.display = 'block';
+  } else {
+    summaryText.textContent = '';
+    summaryText.style.display = 'none';
+  }
+}
+
+function addRow() {
+  let tbody = document.getElementById('panenBody');
+  let newRow = tbody.rows[0].cloneNode(true);
+  newRow.querySelectorAll('input').forEach(input => input.value = '');
+  newRow.querySelector('select').value = 'Utuh';
+  updateSelectColor(newRow.querySelector('select'));
+  tbody.appendChild(newRow);
+  updateTable();
+}
+
+function resetTable() {
+  document.getElementById('flokInput').value = '';
+  document.getElementById('farmInput').value = '';
+  document.getElementById('sisaAyamInput').value = '';
+  document.getElementById('afkirInput').value = '';
+  document.getElementById('matiInput').value = '';
+  document.getElementById('pakan1Input').value = '';
+  document.getElementById('pakan2Input').value = '';
+  document.getElementById('perlakuanInput').value = '';
+  document.getElementById('opsiPerlakuan').value = '';
+  let tbody = document.getElementById('panenBody');
+  tbody.innerHTML = tbody.rows[0].outerHTML;
+  tbody.rows[0].querySelectorAll('input').forEach(input => input.value = '');
+  updateTable();
+}
+
+function showToast(message) {
+  let toast = document.getElementById('toast');
+  toast.textContent = message;
+  toast.style.display = 'block';
+  setTimeout(() => {
+    toast.style.opacity = '1';
+    toast.style.transition = 'opacity 0.3s';
+  }, 10);
+
+  setTimeout(() => {
+    toast.style.opacity = '0';
+    setTimeout(() => {
+      toast.style.display = 'none';
+    }, 300);
+  }, 2000);
+}
+
+// Kirim data ke Google Sheets
+function kirimKeGoogleSheets(url, buttonType) {
+  const flok = document.getElementById('flokInput').value.toUpperCase();
+  const farm = document.getElementById('farmInput').value.trim() || '-';
+  const sisaEkor = parseInt(document.getElementById('sisaAyamInput').value) || 0;
+  const afkir = parseInt(document.getElementById('afkirInput').value) || 0;
+  const mati = parseInt(document.getElementById('matiInput').value) || 0;
+  const pakan1 = parseFloat(document.getElementById('pakan1Input').value) || 0;
+  const pakan2 = parseFloat(document.getElementById('pakan2Input').value) || 0;
+  const totalPakan = pakan1 + pakan2;
+  const perlakuan = document.getElementById('perlakuanInput').value;
+  const opsiPerlakuan = document.getElementById('opsiPerlakuan').value;
+  const perlakuanGabungan = (opsiPerlakuan ? opsiPerlakuan + ' ' : '') + perlakuan;
+
+  const lokasi = "Kandang A"; // bisa kamu sesuaikan otomatis nanti
+  const lokasi_maps = currentLocationMap;
+
+  const rows = document.querySelectorAll('#panenBody tr');
+  let jenisMap = {"Utuh": 0, "Krem": 0, "Bentes": 0};
+  let jenisButirMap = {"Utuh": 0, "Krem": 0, "Bentes": 0};
+  let totalKg = 0;
+  let totalButir = 0;
+
+  rows.forEach(row => {
+    const jenis = row.querySelector('select').value;
+    const kg = parseFloat(row.cells[1].querySelector('input').value) || 0;
+    const butir = parseInt(row.cells[2].querySelector('input').value) || 0;
+    jenisMap[jenis] += kg;
+    jenisButirMap[jenis] += butir;
+    totalKg += kg;
+    totalButir += butir;
+  });
+
+  const totalTelurKg = jenisMap["Utuh"] + jenisMap["Krem"];
+  const totalButirUtuh = jenisButirMap["Utuh"] + jenisButirMap["Krem"];
+
+  const hd_persen = sisaEkor > 0 ? (totalButir / sisaEkor * 100) : 0;
+  const berat_gr_butir = totalButirUtuh > 0 ? (totalTelurKg * 1000 / totalButirUtuh) : 0;
+  const pakan_gr_ekor = sisaEkor > 0 ? totalPakan * 1000 / sisaEkor : 0;
+  const fcr = totalTelurKg > 0 ? totalPakan / totalTelurKg : 0;
+  const ip = calculateIpScore(pakan1, pakan2, totalKg, sisaEkor, totalButir, totalTelurKg, totalButirUtuh);
+
+  const data = {
+    id_cookie_unix: getCookie('idCookieUnix'),
+    nama: document.getElementById('namaInput') ? document.getElementById('namaInput').value.trim() : '',
+    hp: document.getElementById('hpInput') ? document.getElementById('hpInput').value.trim() : '',
+    lokasi,
+    lokasi_maps,
+    flok,
+    farm,
+    tanggal: new Date().toISOString().slice(0, 10),
+    sisa_ekor: sisaEkor,
+    afkir,
+    mati,
+    telur_utuh: jenisButirMap["Utuh"],
+    telur_krem: jenisButirMap["Krem"],
+    telur_pecah: jenisButirMap["Bentes"],
+    kg_utuh: jenisMap["Utuh"],
+    kg_krem: jenisMap["Krem"],
+    kg_total: totalTelurKg,
+    kg_bentes: jenisMap["Bentes"],
+    kg_pakan: totalPakan,
+    perlakuan: perlakuanGabungan,
+    hd_persen,
+    krem_persen: totalButirUtuh > 0 ? (jenisButirMap["Krem"] / totalButirUtuh * 100) : 0,
+    bentes_persen: totalButirUtuh > 0 ? (jenisButirMap["Bentes"] / totalButirUtuh * 100) : 0,
+    pakan_gr_ekor,
+    berat_gr_butir,
+    fcr,
+    ip,
+    button: buttonType
+  };
+
+  fetch(url, {
+    method: "POST",
+    headers: { "Content-Type": "application/x-www-form-urlencoded" },
+    body: new URLSearchParams(data)
+  })
+  .then(r => r.text())
+  .then(response => {
+    if (response.trim() === "SUKSES") {
+      showToast("✅ Terkirim ke Google Sheets");
+    } else {
+      alert("⚠️ Gagal kirim: " + response);
+    }
+  })
+  .catch(err => {
+    alert("❌ Error koneksi: " + err.message);
+  });
+}
+
+function copySummary() {
+  let flok = document.getElementById('flokInput').value.trim();
+  let farm = document.getElementById('farmInput').value.trim();
+  let sisa = document.getElementById('sisaAyamInput').value.trim();
+  let pakan1 = document.getElementById('pakan1Input').value.trim();
+  let pakan2 = document.getElementById('pakan2Input').value.trim();
+  let pakanOk = (parseFloat(pakan1) || 0) > 0 || (parseFloat(pakan2) || 0) > 0;
+  let nama = document.getElementById('namaInput').value.trim();
+  let hp = document.getElementById('hpInput').value.trim();
+
+  if (!nama || !hp) {
+    alert("Mohon isi Nama dan Nomor HP terlebih dahulu.");
+    if (!nama) document.getElementById('namaInput').focus();
+    else if (!hp) document.getElementById('hpInput').focus();
+    return;
+  }
+
+  if (!flok || !sisa || !pakanOk) {
+    alert("Mohon lengkapi No Flok, Sisa Ayam, dan Pakan sebelum menyalin.");
+    return;
+  }
+  if (!validasiPanen()) return;
+
+  kirimKeGoogleSheets('https://script.google.com/macros/s/AKfycbyGNO8TCvDbYRv-cORBZTHtpTGrya3cz4UZ6hZkDaxvGOoqUB6jUi7BB_TIthKY8Gf31A/exec', 'copy');
+
+  let text = document.getElementById('summaryBox').textContent;
+  navigator.clipboard.writeText(text).then(() => {
+    showToast("✅ Disalin ke clipboard");
+  });
+}
+
+function sendToWhatsApp() {
+  let flok = document.getElementById('flokInput').value.trim();
+  let farm = document.getElementById('farmInput').value.trim();
+  let sisa = document.getElementById('sisaAyamInput').value.trim();
+  let pakan1 = document.getElementById('pakan1Input').value.trim();
+  let pakan2 = document.getElementById('pakan2Input').value.trim();
+  let pakanOk = (parseFloat(pakan1) || 0) > 0 || (parseFloat(pakan2) || 0) > 0;
+
+  if (!flok || !sisa || !pakanOk) {
+    alert("Mohon lengkapi No Flok, Sisa Ayam, dan Pakan sebelum mengirim.");
+    return;
+  }
+  if (!validasiPanen()) return;
+
+  kirimKeGoogleSheets('https://script.google.com/macros/s/AKfycbyGNO8TCvDbYRv-cORBZTHtpTGrya3cz4UZ6hZkDaxvGOoqUB6jUi7BB_TIthKY8Gf31A/exec', 'wa');
+
+  let text = document.getElementById('summaryBox').textContent;
+  let encoded = encodeURIComponent(text);
+  let url = `https://wa.me/?text=${encoded}`;
+  window.open(url, '_blank');
+  showToast("📲 Dibuka di WhatsApp");
+}
+
+function makeSessionId() {
+  return Date.now().toString() + Math.floor(Math.random()*1000);
+}
+
+function ensureIdCookie() {
+  let id = getCookie('idCookieUnix');
+  if (!id) {
+    id = makeSessionId();
+    setCookie('idCookieUnix', id, 1000);
+  }
+  return id;
+}
+
+window.addEventListener('DOMContentLoaded', function() {
+  var namaCookie = getCookie('namaInput');
+  var hpCookie = getCookie('hpInput');
+  if (document.getElementById('namaInput')) document.getElementById('namaInput').value = namaCookie;
+  if (document.getElementById('hpInput')) document.getElementById('hpInput').value = hpCookie;
+
+  if (namaCookie && hpCookie) {
+    var blok = document.getElementById('blokNamaHp');
+    if (blok) blok.style.display = "none";
+  }
+
+  var namaEl = document.getElementById('namaInput');
+  var hpEl = document.getElementById('hpInput');
+  if(namaEl) namaEl.addEventListener('input', function(){ setCookie('namaInput', this.value, 60); });
+  if(hpEl) hpEl.addEventListener('input', function(){ setCookie('hpInput', this.value, 60); });
+  ensureIdCookie();
+
+  updateTable();
+});
+
+let sessionId = getCookie('idCookieUnix');
+</script>
+
+
